@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/utils/logger.dart';
+import '../../../core/services/session_manager.dart';
+import '../providers/intent_provider.dart';
 
 class IntentPromptScreen extends StatefulWidget {
   final String appName;
@@ -54,15 +57,36 @@ class _IntentPromptScreenState extends State<IntentPromptScreen> {
     AppLogger.info('Purpose submitted: ${_purposeController.text}');
 
     try {
-      // TODO: Call LLM service here (OpenSpec 05)
-      // For now, simulate processing
-      await Future.delayed(const Duration(seconds: 1));
+      final intentProvider = context.read<IntentProvider>();
+      final sessionManager = context.read<SessionManager>();
+
+      // Process intent through LLM
+      final session = await intentProvider.processIntent(
+        appName: widget.appName,
+        packageName: widget.packageName,
+        userPurpose: _purposeController.text.trim(),
+      );
+
+      if (session == null) {
+        // LLM denied the purpose
+        final error = intentProvider.error ?? 'Purpose not approved';
+        setState(() {
+          _hasError = true;
+          _errorMessage = error;
+          _isLoading = false;
+        });
+        return;
+      }
+
+      // Start session with SessionManager
+      await sessionManager.startSession(session);
 
       if (mounted) {
-        // Return the purpose to caller
+        // Navigate back and open the app
         Navigator.of(context).pop({
           'purpose': _purposeController.text.trim(),
           'approved': true,
+          'session': session,
         });
       }
     } catch (e) {

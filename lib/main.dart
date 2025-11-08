@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'app.dart';
 import 'core/database/hive_service.dart';
 import 'core/services/app_tracking_service.dart';
+import 'core/services/notification_service.dart';
 import 'core/utils/logger.dart';
 
 void main() async {
@@ -31,6 +32,14 @@ void main() async {
     AppLogger.info('App tracking service initialized');
   } catch (e) {
     AppLogger.error('Failed to initialize app tracking', e);
+  }
+
+  // Initialize notification service
+  try {
+    await NotificationService().initialize();
+    AppLogger.info('Notification service initialized');
+  } catch (e) {
+    AppLogger.error('Failed to initialize notification service', e);
   }
 
   runApp(const AuraFocusApp());
