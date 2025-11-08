@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AuraFocus</string>
+    <string name="accessibility_service_description">AuraFocus uses this service to detect when you open social media apps, allowing you to state your purpose and track your mindful usage. This service does not collect or transmit any personal data.</string>
+</resources>
