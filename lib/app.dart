@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/services/permission_provider.dart';
+import 'features/tracking/providers/usage_stats_provider.dart';
 import 'features/onboarding/screens/splash_screen.dart';
 import 'shared/themes/app_theme.dart';
 
@@ -12,6 +13,7 @@ class AuraFocusApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => PermissionProvider()),
+        ChangeNotifierProvider(create: (_) => UsageStatsProvider()),
       ],
       child: MaterialApp(
         title: 'AuraFocus',
