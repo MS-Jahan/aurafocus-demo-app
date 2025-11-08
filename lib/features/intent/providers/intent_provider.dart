@@ -55,10 +55,10 @@ class IntentProvider extends ChangeNotifier {
         packageName: packageName,
         startTime: DateTime.now(),
         userPurpose: userPurpose,
-        allocatedTimeInSeconds: llmResponse.suggestedTimeInSeconds,
+        allocatedTimeInSeconds: llmResponse.allocatedTimeInSeconds,
         status: SessionStatus.active,
         llmEvaluation: llmResponse.reasoning,
-        llmSuggestedTime: _formatDuration(llmResponse.suggestedTimeInSeconds),
+        llmSuggestedTime: _formatDuration(llmResponse.allocatedTimeInSeconds),
       );
 
       // Save session
