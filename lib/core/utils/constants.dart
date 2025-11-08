@@ -4,6 +4,9 @@ class AppConstants {
   static const String apiVersion = 'v1';
   static const int apiTimeout = 30000; // 30 seconds
 
+  // LLM API Configuration (placeholder - will be configured in OpenSpec 05)
+  static const String llmApiUrl = 'https://api.openai.com/v1'; // TODO: Update
+
   // App Settings
   static const String appName = 'AuraFocus';
   static const int minimumTimerSeconds = 60; // Minimum 1 minute
